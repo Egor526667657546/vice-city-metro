@@ -111,6 +111,16 @@ swapBtn.addEventListener("click", () => {
   const temp = fromSelect.value;
   fromSelect.value = toSelect.value;
   toSelect.value = temp;
+  
 });
 
+// 4. Сплеш-экран на 0.75 секунды
+window.addEventListener("DOMContentLoaded", () => {
+  const splash = document.getElementById("splash-screen");
+  if (!splash) return;
+
+  setTimeout(() => {
+    splash.classList.add("is-hidden");
+  }, 750);
+});
 init();
