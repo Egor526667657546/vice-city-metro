@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-<header class="kp-header">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LDOT Transit Portal — Vice City &amp; Leonida</title>
+  <link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body>
+  <div id="splash-screen" class="splash-screen" aria-hidden="true">
+    <img src="splash.jpg" alt="Vice City Metro Mule" class="splash-logo" />
+  </div>
+
+  <div class="gov-app">
+    <header class="kp-header">
       <div class="kp-header-inner">
         <div class="kp-brand">
           <div class="kp-logo-mark" aria-hidden="true">M</div>
@@ -19,74 +31,59 @@
         </div>
       </div>
     </header>
-<body>
-  <div id="splash-screen" class="splash-screen" aria-hidden="true">
-    <img src="splash.jpg" alt="Vice City Metro Mule" class="splash-logo" />
-  </div>
 
-  <div class="gov-app">
-    <header class="gov-topbar">
-      <div>
-        <div class="gov-tag">LEONIDA DEPT. OF TRANSIT • UNIFIED PORTAL</div>
-        <h1>GovMetro Vice City</h1>
-      </div>
-      <div class="gov-user">Citizen #06-VC • Status: Verified</div>
-    </header>
-
-    <!-- Home screen with fake government services -->
     <main id="home-view" class="home-view">
       <div class="gov-banner">
-        <span>⚠️ Notice #808: riding non-existent lines incurs a mandatory virtual fee of $0.00.</span>
+        <span>SERVICE BULLETIN LD-09: Mule City Line trains do not stop at Crosstown turnaround loop. Concourse transfers between Metro and Amloco Railway operate at V. C. Metro Station (Salton).</span>
       </div>
 
       <section class="tiles-grid">
         <button type="button" class="tile tile-featured" data-open="route-view">
-          <span class="tile-badge">ACTIVE SERVICE</span>
+          <span class="tile-badge">DISPATCH ROUTER</span>
           <span class="tile-icon">🚇</span>
           <strong>Plan a Route</strong>
-          <small>From / To &amp; shortest-path calculation</small>
+          <small>Directed graph routing (real sec &amp; in-game min)</small>
         </button>
 
-        <button type="button" class="tile" data-fake="pass">
-          <span class="tile-badge muted">FORM 12-M</span>
-          <span class="tile-icon">🪪</span>
-          <strong>Mule-Lite Transit Pass</strong>
-          <small>Issue in 14 business seconds</small>
+        <button type="button" class="tile" data-fake="vcia">
+          <span class="tile-badge muted">TARIFF 401-A</span>
+          <span class="tile-icon">✈️</span>
+          <strong>VCIA Spur Advisory</strong>
+          <small>Airport Village single-track &amp; loop timing</small>
         </button>
 
-        <button type="button" class="tile" data-fake="queue">
-          <span class="tile-badge muted">E-TICKET</span>
-          <span class="tile-icon">🎟️</span>
-          <strong>Turnstile Queue</strong>
-          <small>Your number in line: #4029</small>
+        <button type="button" class="tile" data-fake="amloco">
+          <span class="tile-badge muted">INTERCITY</span>
+          <span class="tile-icon">🚆</span>
+          <strong>Amloco Corridor Manifest</strong>
+          <small>Waning Sands bypass &amp; Ambrosia return</small>
         </button>
 
-        <button type="button" class="tile" data-fake="fine">
-          <span class="tile-badge muted">REGISTRY</span>
-          <span class="tile-icon">📋</span>
-          <strong>Fines &amp; Balances</strong>
-          <small>For breathing near fare gates</small>
+        <button type="button" class="tile" data-fake="loop">
+          <span class="tile-badge muted">COMPLIANCE</span>
+          <span class="tile-icon">🔄</span>
+          <strong>One-Way Loop Rules</strong>
+          <small>Central Line &amp; Courthouse direction limits</small>
         </button>
 
-        <button type="button" class="tile" data-fake="cert">
-          <span class="tile-badge muted">DIGITAL SEAL</span>
-          <span class="tile-icon">📄</span>
-          <strong>Proof of Commute</strong>
-          <small>Official confirmation you rode</small>
+        <button type="button" class="tile" data-fake="hubs">
+          <span class="tile-badge muted">FACILITIES</span>
+          <span class="tile-icon">🏛️</span>
+          <strong>Transfer Hub Registry</strong>
+          <small>V. C. Metro Station &amp; Vice Civic Center</small>
         </button>
 
-        <button type="button" class="tile" data-fake="complaint">
-          <span class="tile-badge muted">HELPLINE</span>
-          <span class="tile-icon">📢</span>
-          <strong>Report a Draft</strong>
-          <small>File a complaint with the bureau</small>
+        <button type="button" class="tile" data-fake="unmapped">
+          <span class="tile-badge muted">SURVEY DIV.</span>
+          <span class="tile-icon">🗺️</span>
+          <strong>Regional Station Log</strong>
+          <small>9 Amloco stops outside municipal map</small>
         </button>
       </section>
 
       <div id="fake-toast" class="fake-toast hidden"></div>
     </main>
 
-    <!-- Route planner view -->
     <section id="route-view" class="route-view hidden">
       <div class="route-card">
         <button id="back-home-btn" type="button" class="back-btn">← Back to Home</button>
@@ -114,7 +111,7 @@
     </section>
   </div>
 
- <script src="data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+  <script src="data.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
