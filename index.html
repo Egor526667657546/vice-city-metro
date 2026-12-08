@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vice City Metro — Схема и маршруты</title>
+  <title>GovMetro Leonida — Official Portal</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,44 +11,94 @@
     <img src="splash.jpg" alt="Vice City Metro Mule" class="splash-logo" />
   </div>
 
-  <div class="app">
-    <aside class="sidebar">
-      <header class="header">
-        <div class="badge">GTA VI • LEONIDA TRANSIT</div>
-        <h1>Vice City Metro</h1>
-      </header>
+  <div class="gov-app">
+    <header class="gov-topbar">
+      <div>
+        <div class="gov-tag">LEONIDA DEPT. OF TRANSIT • UNIFIED PORTAL</div>
+        <h1>GovMetro Vice City</h1>
+      </div>
+      <div class="gov-user">Citizen #06-VC • Status: Verified</div>
+    </header>
 
-      <div class="route-box">
-        <label>
-          <span>Откуда</span>
-          <select id="from-select"></select>
-        </label>
-
-        <button id="swap-btn" title="Поменять местами">⇅</button>
-
-        <label>
-          <span>Куда</span>
-          <select id="to-select"></select>
-        </label>
-
-        <button id="build-btn" class="primary-btn">Построить маршрут</button>
+    <!-- Home screen with fake government services -->
+    <main id="home-view" class="home-view">
+      <div class="gov-banner">
+        <span>⚠️ Notice #808: riding non-existent lines incurs a mandatory virtual fee of $0.00.</span>
       </div>
 
-      <div id="result-panel" class="result-panel hidden"></div>
+      <section class="tiles-grid">
+        <button type="button" class="tile tile-featured" data-open="route-view">
+          <span class="tile-badge">ACTIVE SERVICE</span>
+          <span class="tile-icon">🚇</span>
+          <strong>Plan a Route</strong>
+          <small>From / To &amp; shortest-path calculation</small>
+        </button>
 
-      <div class="lines-status">
-        <h3>Статус линий</h3>
-        <div id="lines-list"></div>
-      </div>
-    </aside>
+        <button type="button" class="tile" data-fake="pass">
+          <span class="tile-badge muted">FORM 12-M</span>
+          <span class="tile-icon">🪪</span>
+          <strong>Mule-Lite Transit Pass</strong>
+          <small>Issue in 14 business seconds</small>
+        </button>
 
-    <main class="map-viewport" id="map-viewport">
-      <div class="map-placeholder">
-        <div class="placeholder-icon">🗺️</div>
-        <h2>Место для схемы метро</h2>
-        <p>Когда PNG или SVG схема будет готова, мы подключим её сюда с зумом и кликабельными станциями.</p>
-      </div>
+        <button type="button" class="tile" data-fake="queue">
+          <span class="tile-badge muted">E-TICKET</span>
+          <span class="tile-icon">🎟️</span>
+          <strong>Turnstile Queue</strong>
+          <small>Your number in line: #4029</small>
+        </button>
+
+        <button type="button" class="tile" data-fake="fine">
+          <span class="tile-badge muted">REGISTRY</span>
+          <span class="tile-icon">📋</span>
+          <strong>Fines &amp; Balances</strong>
+          <small>For breathing near fare gates</small>
+        </button>
+
+        <button type="button" class="tile" data-fake="cert">
+          <span class="tile-badge muted">DIGITAL SEAL</span>
+          <span class="tile-icon">📄</span>
+          <strong>Proof of Commute</strong>
+          <small>Official confirmation you rode</small>
+        </button>
+
+        <button type="button" class="tile" data-fake="complaint">
+          <span class="tile-badge muted">HELPLINE</span>
+          <span class="tile-icon">📢</span>
+          <strong>Report a Draft</strong>
+          <small>File a complaint with the bureau</small>
+        </button>
+      </section>
+
+      <div id="fake-toast" class="fake-toast hidden"></div>
     </main>
+
+    <!-- Route planner view -->
+    <section id="route-view" class="route-view hidden">
+      <div class="route-card">
+        <button id="back-home-btn" type="button" class="back-btn">← Back to Home</button>
+        <div class="gov-tag">NAVIGATION MODULE</div>
+        <h2>Where are we heading?</h2>
+
+        <div class="route-box">
+          <label>
+            <span>From</span>
+            <select id="from-select"></select>
+          </label>
+
+          <button id="swap-btn" type="button" title="Swap stations">⇅</button>
+
+          <label>
+            <span>To</span>
+            <select id="to-select"></select>
+          </label>
+
+          <button id="build-btn" type="button" class="primary-btn">Find Route</button>
+        </div>
+
+        <div id="result-panel" class="result-panel hidden"></div>
+      </div>
+    </section>
   </div>
 
   <script src="data.js"></script>

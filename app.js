@@ -1,35 +1,59 @@
+const homeView = document.getElementById("home-view");
+const routeView = document.getElementById("route-view");
+const backHomeBtn = document.getElementById("back-home-btn");
+const fakeToast = document.getElementById("fake-toast");
+
 const fromSelect = document.getElementById("from-select");
 const toSelect = document.getElementById("to-select");
 const swapBtn = document.getElementById("swap-btn");
 const buildBtn = document.getElementById("build-btn");
 const resultPanel = document.getElementById("result-panel");
-const linesList = document.getElementById("lines-list");
 
-// 1. Заполняем выпадающие списки станций и статус линий
+const FAKE_MESSAGES = {
+  pass: "Request #VC-9914 received. Your digital Mule pass will be ready in 3–5 eternities.",
+  queue: "You are #4029 in line. Ahead of you: 4,028 citizens and one exhausted operator.",
+  fine: "No violations found. Balance for unauthorized air intake: $0.00 (for now).",
+  cert: "Certificate issued mentally. Department stamp applied in spirit.",
+  complaint: "Draft complaint logged and automatically forwarded to the nearest tunnel breeze."
+};
+
 function init() {
+  if (!window.METRO_DATA) return;
+
   METRO_DATA.stations.forEach((st) => {
     fromSelect.add(new Option(`${st.name} (${st.district})`, st.id));
     toSelect.add(new Option(`${st.name} (${st.district})`, st.id));
   });
+
   if (METRO_DATA.stations.length > 1) {
     toSelect.selectedIndex = 1;
   }
-
-  Object.values(METRO_DATA.lines).forEach((line) => {
-    const div = document.createElement("div");
-    div.className = "line-item";
-    div.innerHTML = `
-      <span style="display:flex;align-items:center;gap:8px;">
-        <span class="dot" style="background:${line.color}"></span>
-        ${line.name}
-      </span>
-      <span style="color:#4ade80;font-size:12px;">${line.status}</span>
-    `;
-    linesList.appendChild(div);
-  });
 }
 
-// 2. Поиск кратчайшего маршрута (Дейкстра по двунаправленному графу)
+document.querySelectorAll("[data-open]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const targetId = btn.getAttribute("data-open");
+    homeView.classList.add("hidden");
+    routeView.classList.remove("hidden");
+    if (targetId !== "route-view") {
+      document.getElementById(targetId)?.classList.remove("hidden");
+    }
+  });
+});
+
+document.querySelectorAll("[data-fake]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.getAttribute("data-fake");
+    fakeToast.textContent = FAKE_MESSAGES[key] || "Service temporarily unavailable due to bureaucratic reasons.";
+    fakeToast.classList.remove("hidden");
+  });
+});
+
+backHomeBtn.addEventListener("click", () => {
+  routeView.classList.add("hidden");
+  homeView.classList.remove("hidden");
+});
+
 function findShortestPath(startId, endId) {
   const graph = {};
   METRO_DATA.stations.forEach((s) => (graph[s.id] = []));
@@ -74,14 +98,13 @@ function findShortestPath(startId, endId) {
   return path[0] === startId ? { path, totalTime: times[endId] } : null;
 }
 
-// 3. Отрисовка маршрута
 buildBtn.addEventListener("click", () => {
   const from = fromSelect.value;
   const to = toSelect.value;
 
   if (from === to) {
     resultPanel.classList.remove("hidden");
-    resultPanel.innerHTML = `<p>Вы уже на этой станции!</p>`;
+    resultPanel.innerHTML = `<p>You are already at this station.</p>`;
     return;
   }
 
@@ -89,20 +112,20 @@ buildBtn.addEventListener("click", () => {
   resultPanel.classList.remove("hidden");
 
   if (!res) {
-    resultPanel.innerHTML = `<p>Маршрут между станциями пока не задан.</p>`;
+    resultPanel.innerHTML = `<p>No route defined between these stations yet.</p>`;
     return;
   }
 
   const stepsHtml = res.path
     .map((id) => {
       const st = METRO_DATA.stations.find((s) => s.id === id);
-      const color = METRO_DATA.lines[st.line]?.color || "#fff";
+      const color = METRO_DATA.lines?.[st.line]?.color || "#38bdf8";
       return `<div class="step"><span class="dot" style="background:${color}"></span>${st.name}</div>`;
     })
     .join("");
 
   resultPanel.innerHTML = `
-    <div style="font-weight:700;color:#38bdf8;">Время в пути: ~${res.totalTime} сек.</div>
+    <div style="font-weight:700;color:#38bdf8;">Estimated travel time: ~${res.totalTime}s</div>
     ${stepsHtml}
   `;
 });
@@ -111,10 +134,8 @@ swapBtn.addEventListener("click", () => {
   const temp = fromSelect.value;
   fromSelect.value = toSelect.value;
   toSelect.value = temp;
-  
 });
 
-// 4. Сплеш-экран на 0.75 секунды
 function hideSplash() {
   const splash = document.getElementById("splash-screen");
   if (!splash) return;
@@ -129,4 +150,5 @@ if (document.readyState === "loading") {
 } else {
   hideSplash();
 }
+
 init();
