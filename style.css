@@ -32,11 +32,12 @@ body {
 }
 
 .splash-logo {
-  max-width: min(560px, 50vw);
+  max-width: min(560px, 80vw);
   max-height: 50vh;
   width: auto;
   height: auto;
   object-fit: contain;
+  transform: scale(1.2);
 }
 .app {
   display: flex;
