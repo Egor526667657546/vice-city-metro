@@ -11,6 +11,13 @@ body {
   min-height: 100vh;
 }
 
+body,
+button,
+select,
+a {
+  cursor: url("cursor.cur") 0 0, auto;
+}
+
 .splash-screen {
   position: fixed;
   inset: 0;
