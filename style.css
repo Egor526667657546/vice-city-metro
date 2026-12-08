@@ -14,18 +14,17 @@ body {
 
 .splash-screen {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #468dd4;
+  background-color: #4B97E5; /* один твой HEX-код */
+  opacity: 1;
+  visibility: visible;
   transition: opacity 0.25s ease, visibility 0.25s ease;
+  pointer-events: none;
 }
-
 .splash-screen.is-hidden {
   opacity: 0;
   visibility: hidden;
