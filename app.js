@@ -115,12 +115,18 @@ swapBtn.addEventListener("click", () => {
 });
 
 // 4. Сплеш-экран на 0.75 секунды
-window.addEventListener("DOMContentLoaded", () => {
+function hideSplash() {
   const splash = document.getElementById("splash-screen");
   if (!splash) return;
 
   setTimeout(() => {
     splash.classList.add("is-hidden");
   }, 750);
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", hideSplash);
+} else {
+  hideSplash();
+}
 init();
