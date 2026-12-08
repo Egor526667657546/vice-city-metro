@@ -121,7 +121,7 @@ function hideSplash() {
 
   setTimeout(() => {
     splash.classList.add("is-hidden");
-  }, 1500);
+  }, 15000);
 }
 
 if (document.readyState === "loading") {
