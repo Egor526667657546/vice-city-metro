@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vice City Metro — Схема и маршруты</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Боковая панель управления -->
+    <aside class="sidebar">
+      <header class="header">
+        <div class="badge">GTA VI • LEONIDA TRANSIT</div>
+        <h1>Vice City Metro</h1>
+      </header>
+
+      <div class="route-box">
+        <label>
+          <span>Откуда</span>
+          <select id="from-select"></select>
+        </label>
+
+        <button id="swap-btn" title="Поменять местами">⇅</button>
+
+        <label>
+          <span>Куда</span>
+          <select id="to-select"></select>
+        </label>
+
+        <button id="build-btn" class="primary-btn">Построить маршрут</button>
+      </div>
+
+      <!-- Сюда выведется результат расчёта -->
+      <div id="result-panel" class="result-panel hidden"></div>
+
+      <!-- Статус линий (как в TfL Go) -->
+      <div class="lines-status">
+        <h3>Статус линий</h3>
+        <div id="lines-list"></div>
+      </div>
+    </aside>
+
+    <!-- Область под будущую карту -->
+    <main class="map-viewport" id="map-viewport">
+      <div class="map-placeholder">
+        <div class="placeholder-icon">🗺️</div>
+        <h2>Место для схемы метро</h2>
+        <p>Когда PNG или SVG схема будет готова, мы подключим её сюда с зумом и кликабельными станциями.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
