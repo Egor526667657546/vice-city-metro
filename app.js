@@ -10,19 +10,24 @@ const buildBtn = document.getElementById("build-btn");
 const resultPanel = document.getElementById("result-panel");
 
 const FAKE_MESSAGES = {
-  vcia: "Airport Village has one track and a loop. Trains arrive, politely turn around and leave. So will you.",
-  amloco: "Amloco Railway is not on our map. Amloco Railway says the same about us.",
-  loop: "Courthouse: you may arrive from Arts Center. Want to leave the other way? Take the long route, citizen.",
-  hubs: "V. C. Metro Station: 3 platforms, 3 lines, 1 confused tourist.",
-  unmapped: "9 Amloco stops found outside the municipal map. The cartographer has been informed. The cartographer is a mule."
+  vcia: "TARIFF 401-A: Vice City Airport Village operates on a single-track spur (240s turnaround loop). Electronic waivers are currently suspended.",
+  amloco: "AMLOCO NOTICE: Westbound departures from Vice City Central bypass Ambrosia via Waning Sands. Eastbound return runs Grayson → Ambrosia → V. C. Central.",
+  loop: "OPERATIONAL RULE 12: Central Line runs strictly clockwise (Airport Central → Civic Center → Manatees Stadium). Courthouse–Civic Center segment is one-way.",
+  hubs: "HUB DIRECTORY: Physical concourse transfers are authorized only at V. C. Metro Station (Salton) and Vice Civic Center (Downtown).",
+  unmapped: "SURVEY STATUS: 9 Amloco Railway stations (Ambrosia through SND Data Center) are verified operational but excluded from the municipal map."
 };
 
 function init() {
   if (!window.METRO_DATA) return;
 
+  fromSelect.innerHTML = "";
+  toSelect.innerHTML = "";
+
   METRO_DATA.stations.forEach((st) => {
-    fromSelect.add(new Option(`${st.name} (${st.district})`, st.id));
-    toSelect.add(new Option(`${st.name} (${st.district})`, st.id));
+    const loc = st.region === "Vice City" ? st.district : st.region;
+    const tag = st.onMap ? "" : " [Regional]";
+    fromSelect.add(new Option(`${st.name} (${loc})${tag}`, st.id));
+    toSelect.add(new Option(`${st.name} (${loc})${tag}`, st.id));
   });
 
   if (METRO_DATA.stations.length > 1) {
@@ -32,19 +37,15 @@ function init() {
 
 document.querySelectorAll("[data-open]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const targetId = btn.getAttribute("data-open");
     homeView.classList.add("hidden");
     routeView.classList.remove("hidden");
-    if (targetId !== "route-view") {
-      document.getElementById(targetId)?.classList.remove("hidden");
-    }
   });
 });
 
 document.querySelectorAll("[data-fake]").forEach((btn) => {
   btn.addEventListener("click", () => {
     const key = btn.getAttribute("data-fake");
-    fakeToast.textContent = FAKE_MESSAGES[key] || "Service temporarily unavailable due to bureaucratic reasons.";
+    fakeToast.textContent = FAKE_MESSAGES[key] || "Bulletin unavailable.";
     fakeToast.classList.remove("hidden");
   });
 });
@@ -59,12 +60,11 @@ function findShortestPath(startId, endId) {
   METRO_DATA.stations.forEach((s) => (graph[s.id] = []));
 
   METRO_DATA.edges.forEach((e) => {
-    graph[e.from].push({ node: e.to, time: e.time });
-    graph[e.to].push({ node: e.from, time: e.time });
+    graph[e.from].push(e);
   });
 
   const times = {};
-  const prev = {};
+  const prevEdge = {};
   const unvisited = new Set(METRO_DATA.stations.map((s) => s.id));
 
   METRO_DATA.stations.forEach((s) => (times[s.id] = Infinity));
@@ -79,55 +79,76 @@ function findShortestPath(startId, endId) {
     if (current === endId || times[current] === Infinity) break;
     unvisited.delete(current);
 
-    graph[current].forEach((neighbor) => {
-      const alt = times[current] + neighbor.time;
-      if (alt < times[neighbor.node]) {
-        times[neighbor.node] = alt;
-        prev[neighbor.node] = current;
+    graph[current].forEach((edge) => {
+      const alt = times[current] + edge.time;
+      if (alt < times[edge.to]) {
+        times[edge.to] = alt;
+        prevEdge[edge.to] = edge;
       }
     });
   }
 
-  const path = [];
+  if (times[endId] === Infinity) return null;
+
+  const steps = [];
   let curr = endId;
-  while (curr) {
-    path.unshift(curr);
-    curr = prev[curr];
+  while (curr !== startId && prevEdge[curr]) {
+    steps.unshift(prevEdge[curr]);
+    curr = prevEdge[curr].from;
   }
 
-  return path[0] === startId ? { path, totalTime: times[endId] } : null;
+  const totalGameMin = steps.reduce((sum, e) => sum + (e.gameMin || 0), 0);
+  return { steps, totalTime: times[endId], totalGameMin };
 }
 
 buildBtn.addEventListener("click", () => {
   const from = fromSelect.value;
   const to = toSelect.value;
 
+  resultPanel.classList.remove("hidden");
+
   if (from === to) {
-    resultPanel.classList.remove("hidden");
-    resultPanel.innerHTML = `<p>You are already at this station.</p>`;
+    resultPanel.innerHTML = `<p>Origin and destination are identical.</p>`;
     return;
   }
 
   const res = findShortestPath(from, to);
-  resultPanel.classList.remove("hidden");
 
   if (!res) {
-    resultPanel.innerHTML = `<p>No route defined between these stations yet.</p>`;
+    resultPanel.innerHTML = `<p>No valid directed path between selected stations.</p>`;
     return;
   }
 
-  const stepsHtml = res.path
-    .map((id) => {
-      const st = METRO_DATA.stations.find((s) => s.id === id);
-      const color = METRO_DATA.lines?.[st.line]?.color || "#38bdf8";
-      return `<div class="step"><span class="dot" style="background:${color}"></span>${st.name}</div>`;
-    })
-    .join("");
+  const startStation = METRO_DATA.stations.find((s) => s.id === from);
+  const firstColor = METRO_DATA.lines?.[res.steps[0].line]?.color || "#38bdf8";
 
-  resultPanel.innerHTML = `
-    <div style="font-weight:700;color:#38bdf8;">Estimated travel time: ~${res.totalTime}s</div>
-    ${stepsHtml}
+  let html = `
+    <div style="font-weight:700;color:#38bdf8;">
+      Total: ${res.totalTime}s real (~${res.totalGameMin} in-game min)
+    </div>
+    <div class="step">
+      <span class="dot" style="background:${firstColor}"></span>
+      <strong>${startStation.name}</strong>
+    </div>
   `;
+
+  res.steps.forEach((edge) => {
+    const toStation = METRO_DATA.stations.find((s) => s.id === edge.to);
+    const color = METRO_DATA.lines?.[edge.line]?.color || "#38bdf8";
+    const noteHtml = edge.note ? ` • ${edge.note}` : "";
+
+    html += `
+      <div style="padding-left:18px;font-size:12px;color:#9ca3af;">
+        ↓ ${edge.line} (${edge.time}s / ${edge.gameMin}m)${noteHtml}
+      </div>
+      <div class="step">
+        <span class="dot" style="background:${color}"></span>
+        <span>${toStation.name}</span>
+      </div>
+    `;
+  });
+
+  resultPanel.innerHTML = html;
 });
 
 swapBtn.addEventListener("click", () => {
@@ -142,7 +163,7 @@ function hideSplash() {
 
   setTimeout(() => {
     splash.classList.add("is-hidden");
-  }, 1500);
+  }, 750);
 }
 
 if (document.readyState === "loading") {
@@ -151,4 +172,4 @@ if (document.readyState === "loading") {
   hideSplash();
 }
 
-init();
+init();ы
