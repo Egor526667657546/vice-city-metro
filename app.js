@@ -10,11 +10,11 @@ const buildBtn = document.getElementById("build-btn");
 const resultPanel = document.getElementById("result-panel");
 
 const FAKE_MESSAGES = {
-  pass: "Request #VC-9914 received. Your digital Mule pass will be ready in 3–5 eternities.",
-  queue: "You are #4029 in line. Ahead of you: 4,028 citizens and one exhausted operator.",
-  fine: "No violations found. Balance for unauthorized air intake: $0.00 (for now).",
-  cert: "Certificate issued mentally. Department stamp applied in spirit.",
-  complaint: "Draft complaint logged and automatically forwarded to the nearest tunnel breeze."
+  vcia: "Airport Village has one track and a loop. Trains arrive, politely turn around and leave. So will you.",
+  amloco: "Amloco Railway is not on our map. Amloco Railway says the same about us.",
+  loop: "Courthouse: you may arrive from Arts Center. Want to leave the other way? Take the long route, citizen.",
+  hubs: "V. C. Metro Station: 3 platforms, 3 lines, 1 confused tourist.",
+  unmapped: "9 Amloco stops found outside the municipal map. The cartographer has been informed. The cartographer is a mule."
 };
 
 function init() {
