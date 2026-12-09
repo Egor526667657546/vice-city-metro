@@ -4,114 +4,106 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LDOT Transit Portal — Vice City &amp; Leonida</title>
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <div id="splash-screen" class="splash-screen" aria-hidden="true">
     <img src="splash.jpg" alt="Vice City Metro Mule" class="splash-logo" />
   </div>
 
-  <div class="gov-app">
-    <header class="kp-header">
-      <div class="kp-header-inner">
-        <div class="kp-brand">
-          <div class="kp-logo-mark" aria-hidden="true">M</div>
-          <div class="kp-brand-text">
-            <div class="kp-title">VICE CITY METRO AUTHORITY</div>
-            <div class="kp-subtitle">DEPARTAMENT OF PUBLIC TRANSPORT • LEONIDA</div>
-          </div>
-        </div>
+  <header class="kp-header">
+    <div class="kp-header-inner">
+      <img src="logo.png" alt="Vice City Metro Logo" class="kp-logo-img" />
 
-        <div class="kp-header-right">
-          <div class="kp-search-box" title="Registry lookup (read-only)">
-            <span>Search registry...</span>
-            <span class="kp-search-icon">🔍</span>
-          </div>
-          <div class="kp-status-pill">23 STATIONS</div>
+      <div class="kp-brand">
+        <div class="kp-brand-text">
+          <div class="kp-title">VICE CITY METRO NETWORK</div>
+          <div class="kp-subtitle">DEPARTMENT OF PUBLIC TRANSPORT • LEONIDA</div>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main id="home-view" class="home-view">
-      <div class="gov-banner">
-        <span>SERVICE BULLETIN LD-09: Mule City Line trains do not stop at Crosstown turnaround loop. Concourse transfers between Metro and Amloco Railway operate at V. C. Metro Station (Salton).</span>
+  <nav class="kp-nav" aria-label="Main Portal Navigation">
+    <div class="kp-nav-inner">
+      <button type="button" class="kp-nav-link is-active" data-tab="overview">Overview</button>
+      <button type="button" class="kp-nav-link" data-tab="planner">Route Planner</button>
+      <button type="button" class="kp-nav-link" data-tab="lines">Lines &amp; Rules</button>
+      <button type="button" class="kp-nav-link" data-tab="registry">Station Registry</button>
+    </div>
+  </nav>
+
+  <main class="portal-main">
+    <!-- ВКЛАДКА 1: ГЛАВНАЯ (OVERVIEW) -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="notice-strip">
+        <span class="notice-code">ADVISORY LD-09</span>
+        <span>Mule City Line trains bypass Crosstown turnaround loop. Concourse transfers to Amloco Railway operate at V. C. Metro Station (Salton).</span>
       </div>
 
-      <section class="tiles-grid">
-        <button type="button" class="tile tile-featured" data-open="route-view">
-          <span class="tile-badge">DISPATCH ROUTER</span>
-          <span class="tile-icon">🚇</span>
-          <strong>Plan a Route</strong>
-          <small>Directed graph routing (real sec &amp; in-game min)</small>
-        </button>
-
-        <button type="button" class="tile" data-fake="vcia">
-          <span class="tile-badge muted">TARIFF 401-A</span>
-          <span class="tile-icon">✈️</span>
-          <strong>VCIA Spur Advisory</strong>
-          <small>Airport Village single-track &amp; loop timing</small>
-        </button>
-
-        <button type="button" class="tile" data-fake="amloco">
-          <span class="tile-badge muted">INTERCITY</span>
-          <span class="tile-icon">🚆</span>
-          <strong>Amloco Corridor Manifest</strong>
-          <small>Waning Sands bypass &amp; Ambrosia return</small>
-        </button>
-
-        <button type="button" class="tile" data-fake="loop">
-          <span class="tile-badge muted">COMPLIANCE</span>
-          <span class="tile-icon">🔄</span>
-          <strong>One-Way Loop Rules</strong>
-          <small>Central Line &amp; Courthouse direction limits</small>
-        </button>
-
-        <button type="button" class="tile" data-fake="hubs">
-          <span class="tile-badge muted">FACILITIES</span>
-          <span class="tile-icon">🏛️</span>
-          <strong>Transfer Hub Registry</strong>
-          <small>V. C. Metro Station &amp; Vice Civic Center</small>
-        </button>
-
-        <button type="button" class="tile" data-fake="unmapped">
-          <span class="tile-badge muted">SURVEY DIV.</span>
-          <span class="tile-icon">🗺️</span>
-          <strong>Regional Station Log</strong>
-          <small>9 Amloco stops outside municipal map</small>
-        </button>
-      </section>
-
-      <div id="fake-toast" class="fake-toast hidden"></div>
-    </main>
-
-    <section id="route-view" class="route-view hidden">
-      <div class="route-card">
-        <button id="back-home-btn" type="button" class="back-btn">← Back to Home</button>
-        <div class="gov-tag">NAVIGATION MODULE</div>
-        <h2>Where are we heading?</h2>
-
-        <div class="route-box">
-          <label>
-            <span>From</span>
-            <select id="from-select"></select>
-          </label>
-
-          <button id="swap-btn" type="button" title="Swap stations">⇅</button>
-
-          <label>
-            <span>To</span>
-            <select id="to-select"></select>
-          </label>
-
-          <button id="build-btn" type="button" class="primary-btn">Find Route</button>
+      <article class="hero-card">
+        <div class="hero-meta">MUNICIPAL TRANSIT AUTHORITY • OFFICIAL DISPATCH PORTAL</div>
+        <h1>Public Rail &amp; Rapid Transit Operations</h1>
+        <p>
+          Plan directed point-to-point journeys across Vice City rapid transit lines and regional Amloco Railway corridors, inspect operational loop rules, and verify station connections.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" data-goto="planner">Open Route Planner →</button>
+          <button type="button" class="btn-secondary" data-goto="registry">Browse Station Registry</button>
         </div>
+      </article>
 
-        <div id="result-panel" class="result-panel hidden"></div>
+      <div class="overview-grid">
+        <article class="info-card">
+          <div class="info-card-tag">RAPID TRANSIT</div>
+          <h3>Active Lines &amp; One-Way Loops</h3>
+          <p>Central Line clockwise operations, Courthouse one-way restrictions, and VCIA Airport single-track spur timings.</p>
+          <button type="button" class="card-link" data-goto="lines">Inspect Operational Rules →</button>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-tag">INTERCHANGE</div>
+          <h3>Authorized Transfer Hubs</h3>
+          <p>Physical concourse transfers permitted at V. C. Metro Station (Salton) and Vice Civic Center (Downtown).</p>
+          <button type="button" class="card-link" data-goto="lines">View Hub Directory →</button>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-tag">REGIONAL CORRIDOR</div>
+          <h3>Amloco Railway Integration</h3>
+          <p>Full directory of municipal stops plus 9 verified regional stations extending from Ambrosia to SND Data Center.</p>
+          <button type="button" class="card-link" data-goto="registry">Open Full Registry →</button>
+        </article>
       </div>
     </section>
-  </div>
+
+    <!-- ЗАГЛУШКИ ПОД ОСТАЛЬНЫЕ ВКЛАДКИ (СОБЕРЁМ СЛЕДУЮЩИМИ ШАГАМИ) -->
+    <section id="tab-planner" class="tab-panel hidden">
+      <article class="hero-card">
+        <div class="hero-meta">MODULE 01 • DISPATCH ROUTING ENGINE</div>
+        <h2>Route Planner</h2>
+        <p>Здесь следующим шагом развернём полноценный планировщик маршрутов на базе графа из <code>data.js</code>.</p>
+      </article>
+    </section>
+
+    <section id="tab-lines" class="tab-panel hidden">
+      <article class="hero-card">
+        <div class="hero-meta">MODULE 02 • NETWORK SPECIFICATIONS</div>
+        <h2>Lines &amp; Operational Rules</h2>
+        <p>Здесь будут ветки метро из <code>METRO_DATA.lines</code>, правила одностороннего движения и пересадочные узлы.</p>
+      </article>
+    </section>
+
+    <section id="tab-registry" class="tab-panel hidden">
+      <article class="hero-card">
+        <div class="hero-meta">MODULE 03 • INFRASTRUCTURE LOG</div>
+        <h2>Station Registry</h2>
+        <p>Здесь будет официальный реестр всех 23+ станций с фильтрацией по районам и отметкой региональных остановок.</p>
+      </article>
+    </section>
+  </main>
 
   <script src="data.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

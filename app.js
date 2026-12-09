@@ -18,7 +18,7 @@ const FAKE_MESSAGES = {
 };
 
 function init() {
-  if (!window.METRO_DATA) return;
+  if (!window.METRO_DATA || !fromSelect || !toSelect) return;
 
   fromSelect.innerHTML = "";
   toSelect.innerHTML = "";
@@ -37,23 +37,28 @@ function init() {
 
 document.querySelectorAll("[data-open]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    homeView.classList.add("hidden");
-    routeView.classList.remove("hidden");
+    if (homeView && routeView) {
+      homeView.classList.add("hidden");
+      routeView.classList.remove("hidden");
+    }
   });
 });
 
 document.querySelectorAll("[data-fake]").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (!fakeToast) return;
     const key = btn.getAttribute("data-fake");
     fakeToast.textContent = FAKE_MESSAGES[key] || "Bulletin unavailable.";
     fakeToast.classList.remove("hidden");
   });
 });
 
-backHomeBtn.addEventListener("click", () => {
-  routeView.classList.add("hidden");
-  homeView.classList.remove("hidden");
-});
+if (backHomeBtn && homeView && routeView) {
+  backHomeBtn.addEventListener("click", () => {
+    routeView.classList.add("hidden");
+    homeView.classList.remove("hidden");
+  });
+}
 
 function findShortestPath(startId, endId) {
   const graph = {};
@@ -101,61 +106,65 @@ function findShortestPath(startId, endId) {
   return { steps, totalTime: times[endId], totalGameMin };
 }
 
-buildBtn.addEventListener("click", () => {
-  const from = fromSelect.value;
-  const to = toSelect.value;
+if (buildBtn && fromSelect && toSelect && resultPanel) {
+  buildBtn.addEventListener("click", () => {
+    const from = fromSelect.value;
+    const to = toSelect.value;
 
-  resultPanel.classList.remove("hidden");
+    resultPanel.classList.remove("hidden");
 
-  if (from === to) {
-    resultPanel.innerHTML = `<p>Origin and destination are identical.</p>`;
-    return;
-  }
+    if (from === to) {
+      resultPanel.innerHTML = `<p>Origin and destination are identical.</p>`;
+      return;
+    }
 
-  const res = findShortestPath(from, to);
+    const res = findShortestPath(from, to);
 
-  if (!res) {
-    resultPanel.innerHTML = `<p>No valid directed path between selected stations.</p>`;
-    return;
-  }
+    if (!res) {
+      resultPanel.innerHTML = `<p>No valid directed path between selected stations.</p>`;
+      return;
+    }
 
-  const startStation = METRO_DATA.stations.find((s) => s.id === from);
-  const firstColor = METRO_DATA.lines?.[res.steps[0].line]?.color || "#38bdf8";
+    const startStation = METRO_DATA.stations.find((s) => s.id === from);
+    const firstColor = METRO_DATA.lines?.[res.steps[0].line]?.color || "#38bdf8";
 
-  let html = `
-    <div style="font-weight:700;color:#38bdf8;">
-      Total: ${res.totalTime}s real (~${res.totalGameMin} in-game min)
-    </div>
-    <div class="step">
-      <span class="dot" style="background:${firstColor}"></span>
-      <strong>${startStation.name}</strong>
-    </div>
-  `;
-
-  res.steps.forEach((edge) => {
-    const toStation = METRO_DATA.stations.find((s) => s.id === edge.to);
-    const color = METRO_DATA.lines?.[edge.line]?.color || "#38bdf8";
-    const noteHtml = edge.note ? ` • ${edge.note}` : "";
-
-    html += `
-      <div style="padding-left:18px;font-size:12px;color:#9ca3af;">
-        ↓ ${edge.line} (${edge.time}s / ${edge.gameMin}m)${noteHtml}
+    let html = `
+      <div style="font-weight:700;color:#38bdf8;">
+        Total: ${res.totalTime}s real (~${res.totalGameMin} in-game min)
       </div>
       <div class="step">
-        <span class="dot" style="background:${color}"></span>
-        <span>${toStation.name}</span>
+        <span class="dot" style="background:${firstColor}"></span>
+        <strong>${startStation.name}</strong>
       </div>
     `;
+
+    res.steps.forEach((edge) => {
+      const toStation = METRO_DATA.stations.find((s) => s.id === edge.to);
+      const color = METRO_DATA.lines?.[edge.line]?.color || "#38bdf8";
+      const noteHtml = edge.note ? ` • ${edge.note}` : "";
+
+      html += `
+        <div style="padding-left:18px;font-size:12px;color:#9ca3af;">
+          ↓ ${edge.line} (${edge.time}s / ${edge.gameMin}m)${noteHtml}
+        </div>
+        <div class="step">
+          <span class="dot" style="background:${color}"></span>
+          <span>${toStation.name}</span>
+        </div>
+      `;
+    });
+
+    resultPanel.innerHTML = html;
   });
+}
 
-  resultPanel.innerHTML = html;
-});
-
-swapBtn.addEventListener("click", () => {
-  const temp = fromSelect.value;
-  fromSelect.value = toSelect.value;
-  toSelect.value = temp;
-});
+if (swapBtn && fromSelect && toSelect) {
+  swapBtn.addEventListener("click", () => {
+    const temp = fromSelect.value;
+    fromSelect.value = toSelect.value;
+    toSelect.value = temp;
+  });
+}
 
 function hideSplash() {
   const splash = document.getElementById("splash-screen");
@@ -163,7 +172,7 @@ function hideSplash() {
 
   setTimeout(() => {
     splash.classList.add("is-hidden");
-  }, 750);
+  }, 1500);
 }
 
 if (document.readyState === "loading") {
@@ -171,5 +180,22 @@ if (document.readyState === "loading") {
 } else {
   hideSplash();
 }
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-panel").forEach((panel) => {
+    panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+  });
+
+  document.querySelectorAll(".kp-nav-link").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.tab === tabName);
+  });
+}
+
+document.querySelectorAll("[data-tab]").forEach((btn) => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll("[data-goto]").forEach((btn) => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.goto));
+});
 
 init();
