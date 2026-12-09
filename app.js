@@ -172,4 +172,4 @@ if (document.readyState === "loading") {
   hideSplash();
 }
 
-init();ы
+init();
