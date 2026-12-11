@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LDOT Transit Portal — Vice City &amp; Leonida</title>
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <div id="splash-screen" class="splash-screen" aria-hidden="true">
@@ -18,7 +18,7 @@
       <div class="kp-brand">
         <div class="kp-brand-text">
           <div class="kp-title">VICE CITY METRO NETWORK</div>
-          <div class="kp-subtitle">DEPARTMENT OF PUBLIC TRANSPORT • LEONIDA</div>
+          <div class="kp-subtitle">DEPARTMENT OF PUBLIC TRANSPORT | LEONIDA</div>
         </div>
       </div>
     </div>
@@ -27,83 +27,160 @@
   <nav class="kp-nav" aria-label="Main Portal Navigation">
     <div class="kp-nav-inner">
       <button type="button" class="kp-nav-link is-active" data-tab="overview">Overview</button>
-      <button type="button" class="kp-nav-link" data-tab="planner">Route Planner</button>
-      <button type="button" class="kp-nav-link" data-tab="lines">Lines &amp; Rules</button>
-      <button type="button" class="kp-nav-link" data-tab="registry">Station Registry</button>
+      <button type="button" class="kp-nav-link" data-tab="news">Metro News</button>
+      <button type="button" class="kp-nav-link" data-tab="trips">Trips &amp; Schedule</button>
+      <button type="button" class="kp-nav-link" data-tab="support">Support &amp; FAQ</button>
+      <button type="button" class="kp-nav-link" data-tab="credits">Credits</button>
     </div>
   </nav>
 
   <main class="portal-main">
-    <!-- ВКЛАДКА 1: ГЛАВНАЯ (OVERVIEW) -->
-    <section id="tab-overview" class="tab-panel">
-      <div class="notice-strip">
-        <span class="notice-code">ADVISORY LD-09</span>
-        <span>Mule City Line trains bypass Crosstown turnaround loop. Concourse transfers to Amloco Railway operate at V. C. Metro Station (Salton).</span>
-      </div>
 
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab-panel overview-layout">
       <article class="hero-card">
-        <div class="hero-meta">MUNICIPAL TRANSIT AUTHORITY • OFFICIAL DISPATCH PORTAL</div>
-        <h1>Public Rail &amp; Rapid Transit Operations</h1>
+        <div class="hero-meta">VICE CITY &amp; LEONIDA RAIL PORTAL</div>
+        <h1>Getting Around Vice City — Without Driving</h1>
         <p>
-          Plan directed point-to-point journeys across Vice City rapid transit lines and regional Amloco Railway corridors, inspect operational loop rules, and verify station connections.
+          Comfortable and modern transit with zero delays. Nominated as the best metro system in America.
         </p>
-        <div class="hero-actions">
-          <button type="button" class="btn-primary" data-goto="planner">Open Route Planner →</button>
-          <button type="button" class="btn-secondary" data-goto="registry">Browse Station Registry</button>
-        </div>
       </article>
 
-      <div class="overview-grid">
-        <article class="info-card">
-          <div class="info-card-tag">RAPID TRANSIT</div>
-          <h3>Active Lines &amp; One-Way Loops</h3>
-          <p>Central Line clockwise operations, Courthouse one-way restrictions, and VCIA Airport single-track spur timings.</p>
-          <button type="button" class="card-link" data-goto="lines">Inspect Operational Rules →</button>
+      <div class="directions-grid">
+        <article class="direction-card">
+          <div class="direction-kicker">DISPATCHES</div>
+          <h2>Metro News</h2>
+          <p>Latest updates, schedule changes, and line status.</p>
+          <button type="button" class="direction-btn" data-goto="news">Open Section →</button>
         </article>
 
-        <article class="info-card">
-          <div class="info-card-tag">INTERCHANGE</div>
-          <h3>Authorized Transfer Hubs</h3>
-          <p>Physical concourse transfers permitted at V. C. Metro Station (Salton) and Vice Civic Center (Downtown).</p>
-          <button type="button" class="card-link" data-goto="lines">View Hub Directory →</button>
+        <article class="direction-card">
+          <div class="direction-kicker">MOVEMENT &amp; TIMETABLES</div>
+          <h2>Trips &amp; Schedule</h2>
+          <p>Lines, stations, and timetable</p>
+          <button type="button" class="direction-btn" data-goto="trips">Open Section →</button>
         </article>
 
-        <article class="info-card">
-          <div class="info-card-tag">REGIONAL CORRIDOR</div>
-          <h3>Amloco Railway Integration</h3>
-          <p>Full directory of municipal stops plus 9 verified regional stations extending from Ambrosia to SND Data Center.</p>
-          <button type="button" class="card-link" data-goto="registry">Open Full Registry →</button>
+        <article class="direction-card">
+          <div class="direction-kicker">PASSENGER DESK</div>
+          <h2>Support &amp; FAQ</h2>
+          <p>Fares, refunds, frequently asked questions.</p>
+          <button type="button" class="direction-btn" data-goto="support">Open Section →</button>
         </article>
       </div>
+
+      <article class="hero-card about-site-card">
+        <div class="hero-meta">ABOUT US | METROPOLITAN ORGANISATION OF REGIONAL OPERATIONS &amp; NETWORK SERVICES</div>
+        <h2>About MORONS</h2>
+        <p>
+          We, the Metropolitan Organisation of Regional Operations &amp; Network Services (MORONS), are a modern transport company that ensures high-speed, safe train traffic and mass passenger transportation.
+        </p>
+        <p>
+          Improving the organization of transportation, the rational use of technical facilities, ensuring complete train traffic safety, and maintaining an appropriate standard of passenger service are the core priorities of our operations.
+        </p>
+      </article>
+
+      <!-- КАРТИНКА: растягивается на высоту hero + карточки + About -->
+      <figure class="side-figure">
+        <img src="side.png" alt="Vice City Metro" />
+      </figure>
+
+      <!-- БЛОК НОВОСТЕЙ -->
+      <section class="news-block" aria-label="Metro News">
+        <div class="news-block-head">
+          <h2>Metro News</h2>
+          <button type="button" class="news-head-link" data-goto="news">ALL NEWS →</button>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-thumb">
+              <img src="news-1.jpg" alt="News 1" />
+            </div>
+            <div class="news-overlay">
+              <time class="news-date">10.11.2026 11:23</time>
+              <h3 class="news-title">"Allahu akbar!" — he said</h3>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumb">
+              <img src="news-2.jpg" alt="News 2" />
+            </div>
+            <div class="news-overlay">
+              <time class="news-date">05.11.2026 09:24</time>
+              <h3 class="news-title">A train accidentally killed 5 workers. Nobody was harmed</h3>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumb">
+              <img src="news-3.jpg" alt="News 3" />
+            </div>
+            <div class="news-overlay">
+              <time class="news-date">03.11.2026 06:38</time>
+              <h3 class="news-title">No more trains for today</h3>
+            </div>
+          </article>
+        </div>
+      </section>
     </section>
 
-    <!-- ЗАГЛУШКИ ПОД ОСТАЛЬНЫЕ ВКЛАДКИ (СОБЕРЁМ СЛЕДУЮЩИМИ ШАГАМИ) -->
-    <section id="tab-planner" class="tab-panel hidden">
+    <!-- 01: METRO NEWS -->
+    <section id="tab-news" class="tab-panel hidden">
       <article class="hero-card">
-        <div class="hero-meta">MODULE 01 • DISPATCH ROUTING ENGINE</div>
-        <h2>Route Planner</h2>
-        <p>Здесь следующим шагом развернём полноценный планировщик маршрутов на базе графа из <code>data.js</code>.</p>
+        <div class="hero-meta">METRO NEWS | BULLETIN BOARD</div>
+        <h2>Metro News</h2>
+        <p>
+          <strong>On-Time Performance Remains Unchallenged:</strong> Because we publish flexible expectations rather than rigid promises, delays remain statistically rare.
+        </p>
+        <p>
+          <strong>Scenic Continuity Confirmed:</strong> Passengers boarding for a quick hop are reminded that staying on board can turn a short errand into a full tour of Leonida’s finest concrete.
+        </p>
       </article>
     </section>
 
-    <section id="tab-lines" class="tab-panel hidden">
+    <!-- 02: TRIPS & SCHEDULE -->
+    <section id="tab-trips" class="tab-panel hidden">
       <article class="hero-card">
-        <div class="hero-meta">MODULE 02 • NETWORK SPECIFICATIONS</div>
-        <h2>Lines &amp; Operational Rules</h2>
-        <p>Здесь будут ветки метро из <code>METRO_DATA.lines</code>, правила одностороннего движения и пересадочные узлы.</p>
+        <div class="hero-meta">TRIPS &amp; SCHEDULE</div>
+        <h2>Trips &amp; Schedule</h2>
+        <p>
+          Route logic, transfer points, and the in-game train operating schedule will be wired in here — complete with all the charming quirks of how trains actually run.
+        </p>
       </article>
     </section>
 
-    <section id="tab-registry" class="tab-panel hidden">
+    <!-- 03: SUPPORT & FAQ -->
+    <section id="tab-support" class="tab-panel hidden">
       <article class="hero-card">
-        <div class="hero-meta">MODULE 03 • INFRASTRUCTURE LOG</div>
-        <h2>Station Registry</h2>
-        <p>Здесь будет официальный реестр всех 23+ станций с фильтрацией по районам и отметкой региональных остановок.</p>
+        <div class="hero-meta">SUPPORT &amp; FAQ | PASSENGER DESK</div>
+        <h2>Support &amp; FAQ</h2>
+        <p>
+          <strong>Q: Why didn’t the train go the other way?</strong><br />
+          A: Because tracks were laid with conviction, not indecision. Please enjoy the loop.
+        </p>
+        <p>
+          <strong>Q: Can I get a refund if my trip took longer than my life goals?</strong><br />
+          A: LDOT values your feedback and has filed your request under “Character Building.”
+        </p>
       </article>
     </section>
+
+    <!-- 04: CREDITS -->
+    <section id="tab-credits" class="tab-panel hidden">
+      <article class="hero-card">
+        <div class="hero-meta">CREDITS | PORTAL ARCHIVE</div>
+        <h2>Credits</h2>
+        <p>
+          Compiled by the Metropolitan Organisation of Regional Operations &amp; Network Services (MORONS) for Vice City &amp; Leonida transit reference.
+        </p>
+      </article>
+    </section>
+
   </main>
 
   <script src="data.js?v=7"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

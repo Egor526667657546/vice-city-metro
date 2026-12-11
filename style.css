@@ -100,15 +100,19 @@ a {
 
 /* НАВИГАЦИОННАЯ ПОЛОСА */
 .kp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: #10325A;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
+/* ширина меню = ширина .portal-main */
 .kp-nav-inner {
-  max-width: 1120px;
+  max-width: 1700px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 26px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -141,9 +145,9 @@ a {
 
 /* ОСНОВНОЙ КОНТЕЙНЕР */
 .portal-main {
-  max-width: 1120px;
+  max-width: 1700px;
   margin: 0 auto;
-  padding: 32px 24px 64px;
+  padding: 20px 26px 64px;
 }
 
 .tab-panel {
@@ -156,11 +160,62 @@ a {
   display: none !important;
 }
 
+/* ВКЛАДКА OVERVIEW: две колонки, картинка справа на высоту трёх блоков */
+.overview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 520px;
+  column-gap: 28px;
+  row-gap: 24px;
+  align-items: stretch;
+}
+
+.overview-layout > .hero-card:first-child { grid-column: 1; grid-row: 1; }
+.overview-layout > .directions-grid       { grid-column: 1; grid-row: 2; }
+.overview-layout > .about-site-card       { grid-column: 1; grid-row: 3; }
+
+.side-figure {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  position: relative;
+  min-height: 300px;
+  background: transparent;
+  border: none;
+}
+
+/* картинка вынута из потока, поэтому сама высоту строк не раздувает */
+.side-figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
+  border: none;
+  border-radius: 0;
+}
+
+.side-figure figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  background: rgba(16, 50, 90, 0.88);
+  color: #ECE6DA;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+.overview-layout > .news-block {
+  grid-column: 1 / -1;
+  grid-row: 4;
+}
+
 /* СТРОКА УВЕДОМЛЕНИЯ */
 .notice-strip {
   background: rgba(13, 39, 71, 0.72);
   border: 1px solid rgba(236, 230, 218, 0.25);
-  border-radius: 6px;
+  border-radius: 0;
   padding: 12px 16px;
   display: flex;
   align-items: center;
@@ -177,23 +232,21 @@ a {
   font-weight: 800;
   letter-spacing: 0.06em;
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: 0;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-/* ГЛАВНАЯ КАРТОЧКА (HERO) */
 .hero-card {
   background: #F7F4EE;
   color: #1F2937;
   border: 1px solid #D6CEC0;
-  border-top: 5px solid #0E3A6C;
-  border-radius: 8px;
-  padding: 32px 36px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+  border-radius: 0;
+  padding: 22px 28px;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .hero-meta {
@@ -215,7 +268,7 @@ a {
   font-size: 15.5px;
   color: #374151;
   line-height: 1.6;
-  max-width: 720px;
+  max-width: 900px;
 }
 
 .hero-actions {
@@ -229,7 +282,7 @@ a {
   background: #1B4B82;
   color: #FFFFFF;
   border: none;
-  border-radius: 6px;
+  border-radius: 0;
   padding: 12px 22px;
   font-size: 14.5px;
   font-weight: 700;
@@ -245,7 +298,7 @@ a {
   background: #ECE6DA;
   color: #111827;
   border: 1px solid #C8BFB0;
-  border-radius: 6px;
+  border-radius: 0;
   padding: 12px 20px;
   font-size: 14.5px;
   font-weight: 700;
@@ -256,43 +309,59 @@ a {
   background: #E2DBD0;
 }
 
-/* ТРИ СТРОГИЕ КАРТОЧКИ ПОД HERO */
-.overview-grid {
+.directions-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
-.info-card {
+.direction-card {
   background: #F7F4EE;
   color: #1F2937;
   border: 1px solid #D6CEC0;
-  border-radius: 8px;
-  padding: 22px 24px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  border-radius: 0;
+  padding: 24px;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-.info-card-tag {
+.direction-kicker {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: #1B4B82;
 }
 
-.info-card h3 {
-  font-size: 18px;
+.direction-card h2 {
+  font-size: 19px;
   font-weight: 800;
   color: #111827;
+  line-height: 1.25;
 }
 
-.info-card p {
-  font-size: 13.5px;
+.direction-card p {
+  font-size: 14px;
   color: #4B5563;
-  line-height: 1.5;
+  line-height: 1.55;
   flex: 1;
+}
+
+.direction-btn {
+  align-self: flex-start;
+  background: #1B4B82;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 0;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+
+.direction-btn:hover {
+  background: #133660;
 }
 
 .card-link {
@@ -310,12 +379,123 @@ a {
   color: #10325A;
 }
 
-@media (max-width: 900px) {
-  .overview-grid {
-    grid-template-columns: 1fr;
-  }
+/* НОВОСТНОЙ БЛОК (3 КАРТОЧКИ + НАЕЗЖАЮЩАЯ ПЛАШКА) */
+.news-block {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px; /* увеличиваем расстояние от заголовка до карточек */
 }
 
+.news-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(236, 230, 218, 0.35);
+}
+
+.news-head-link {
+  background: transparent;
+  border: 1px solid rgba(236, 230, 218, 0.65);
+  color: #ECE6DA;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.news-head-link:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.news-block-head h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ECE6DA;
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.news-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #10325A;
+  border: 1px solid rgba(236, 230, 218, 0.25);
+  overflow: hidden;
+}
+
+.news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-overlay {
+  background: #ECE6DA;
+  color: #1F2937;
+  border: 1px solid #C8BFB0;
+  padding: 14px 16px 16px;
+  margin-top: -28px;
+  margin-right: 18px;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.news-date {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6B7280;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.news-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.35;
+}
+
+.news-footer {
+  margin-top: 2px;
+}
+
+.news-all-btn {
+  background: #10325A;
+  color: #ECE6DA;
+  border: 1px solid rgba(236, 230, 218, 0.45);
+  padding: 10px 26px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.15s ease;
+}
+
+.news-all-btn:hover {
+  background: #0B2340;
+}
+
+/* АДАПТИВ */
 @media (max-width: 1100px) {
   .kp-header-inner {
     flex-direction: column;
@@ -325,5 +505,33 @@ a {
 
   .kp-title {
     font-size: 26px;
+  }
+}
+
+@media (max-width: 900px) {
+  .directions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-overlay {
+    margin-right: 12px;
+  }
+
+  .overview-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-layout > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+
+  .side-figure {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 }
